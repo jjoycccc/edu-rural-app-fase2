@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Archivo de restricción offline-first (Fase 2: Diseño del Entorno).
+  Define los límites de caché y de peso multimedia que la app debe respetar
+  ANTES de descargar o sincronizar. Se lee al iniciar; si falta o es inválido,
+  la app usa los valores por defecto de src/domain/entities/OfflinePolicy.ts.
+-->
+<offlinePolicy version="1">
+
+  <media>
+    <!-- Peso máximo de un paquete multimedia individual (MB). -->
+    <maxFileSizeMB>25</maxFileSizeMB>
+    <!-- Tope total de la caché multimedia local (MB). Al llenarse se libera lo más antiguo. -->
+    <maxTotalCacheMB>200</maxTotalCacheMB>
+    <!-- Con red lenta o de datos limitados (2G/3G) solo se descargan archivos hasta este peso (MB). -->
+    <maxFileSizeOnMeteredMB>8</maxFileSizeOnMeteredMB>
+    <!-- Extensiones permitidas, separadas por comas. -->
+    <allowedExtensions>mp4,mp3,m4a</allowedExtensions>
+  </media>
+
+  <power>
+    <!-- Batería mínima (%) para descargar si el equipo no está cargando. -->
+    <minBatteryPercent>20</minBatteryPercent>
+  </power>
+
+  <sync>
+    <!-- Registros de progreso enviados por lote. -->
+    <batchSize>10</batchSize>
+    <!-- Reintentos antes de dejar de insistir con un registro. -->
+    <maxRetries>5</maxRetries>
+  </sync>
+
+</offlinePolicy>
